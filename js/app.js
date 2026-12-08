@@ -116,7 +116,7 @@ function telaFim() {
       <div class="resultado-acoes">
         <p class="resultado-tit">Compartilhe seu resultado</p>
         <button class="btn btn-claro" data-acao="imagem">Compartilhar imagem (status e stories)</button>
-        <a class="btn btn-whats" data-acao="whats" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
+        <button class="btn btn-whats" data-acao="whats">Desafiar no WhatsApp (imagem + mensagem)</button>
         <button class="btn btn-contorno-claro" data-acao="baixar">Baixar imagem</button>
         <button class="btn btn-contorno-claro" data-acao="copiar">Copiar link do jogo</button>
         <p class="resultado-dica">Dica: nos stories do Instagram, cole o link do jogo com o adesivo “Link” para quem vir poder tocar e jogar.</p>
@@ -126,12 +126,27 @@ function telaFim() {
     <div class="jogo-botoes"><button class="btn btn-prox">Jogar de novo</button></div>`;
 
   const texto = textoResultado(acertos, total, projeto.siteUrl);
-  jogo.querySelector('[data-acao="whats"]').href = "https://wa.me/?text=" + encodeURIComponent(texto);
   const aviso = jogo.querySelector(".resultado-aviso");
+  let blobPronto = null;
+
+  // WhatsApp: manda a imagem do resultado com a mensagem como legenda.
+  // Se o navegador não permitir enviar imagem, manda só a mensagem com o link.
+  jogo.querySelector('[data-acao="whats"]').addEventListener("click", async () => {
+    try { navigator.clipboard && navigator.clipboard.writeText(texto).catch(() => {}); } catch {}
+    const blob = blobPronto || (await pronta);
+    const r = await compartilharImagem(blob, texto);
+    if (r === "ok") {
+      aviso.textContent = "Se a legenda não aparecer junto da imagem no WhatsApp, é só colar: a mensagem já foi copiada.";
+    } else if (r === "sem-suporte") {
+      window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      aviso.textContent = "Este navegador não deixa enviar a imagem direto, então abrimos o WhatsApp só com a mensagem. Para mandar a imagem, use “Baixar imagem” e anexe na conversa.";
+    }
+  });
   const img = jogo.querySelector(".resultado-img");
   const pronta = gerarImagem(acertos, total, projeto.siteUrl).then((blob) => {
     img.src = URL.createObjectURL(blob);
     img.hidden = false;
+    blobPronto = blob;
     return blob;
   });
 
