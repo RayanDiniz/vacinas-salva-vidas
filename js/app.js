@@ -1,5 +1,6 @@
 import { projeto, etapas, mitos, quiz, dicas, links } from "./dados.js";
 import { icones } from "./icones.js";
+import { gerarImagem, textoResultado, compartilharImagem, baixar } from "./resultado.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -105,10 +106,44 @@ function responder(r) {
 }
 
 function telaFim() {
+  const total = quiz.length;
   jogo.innerHTML = `
-    <p class="jogo-frase">Você acertou ${acertos} de ${quiz.length}!</p>
-    <p class="jogo-cont">${acertos === quiz.length ? "Parabéns, você já sabe separar mito de verdade." : "Agora você sabe um pouco mais. Compartilhe com a família!"}</p>
+    <p class="jogo-frase">Você acertou ${acertos} de ${total}!</p>
+    <p class="jogo-cont">${acertos === total ? "Parabéns, você já sabe separar mito de verdade." : "Agora você sabe um pouco mais. Desafie a família!"}</p>
+    <div class="resultado">
+      <img class="resultado-img" alt="Imagem do seu resultado para compartilhar" hidden>
+      <div class="resultado-acoes">
+        <p class="resultado-tit">Compartilhe seu resultado</p>
+        <button class="btn btn-claro" data-acao="imagem">Compartilhar imagem (status e stories)</button>
+        <a class="btn btn-whats" data-acao="whats" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
+        <button class="btn btn-contorno-claro" data-acao="baixar">Baixar imagem</button>
+        <p class="resultado-aviso" aria-live="polite"></p>
+      </div>
+    </div>
     <div class="jogo-botoes"><button class="btn btn-prox">Jogar de novo</button></div>`;
+
+  const texto = textoResultado(acertos, total, projeto.siteUrl);
+  jogo.querySelector('[data-acao="whats"]').href = "https://wa.me/?text=" + encodeURIComponent(texto);
+  const aviso = jogo.querySelector(".resultado-aviso");
+  const img = jogo.querySelector(".resultado-img");
+  const pronta = gerarImagem(acertos, total, projeto.siteUrl).then((blob) => {
+    img.src = URL.createObjectURL(blob);
+    img.hidden = false;
+    return blob;
+  });
+
+  jogo.querySelector('[data-acao="imagem"]').addEventListener("click", async () => {
+    const blob = await pronta;
+    const r = await compartilharImagem(blob, texto);
+    if (r === "sem-suporte") {
+      baixar(blob);
+      aviso.textContent = "Seu navegador não abre o compartilhamento direto, então a imagem foi baixada. É só postar no status ou nos stories pela galeria.";
+    }
+  });
+  jogo.querySelector('[data-acao="baixar"]').addEventListener("click", async () => {
+    baixar(await pronta);
+    aviso.textContent = "Imagem salva! Agora é só postar no status do WhatsApp ou nos stories do Instagram.";
+  });
   jogo.querySelector(".btn-prox").addEventListener("click", () => { q = 0; acertos = 0; telaPergunta(); });
 }
 telaPergunta();
