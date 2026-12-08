@@ -154,6 +154,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--verde-esc); }
 .btn-contorno-claro { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .resultado-aviso { margin: 0; font-size: .92rem; color: rgba(255,255,255,.85); }
 .resultado-aviso:empty { display: none; }
+.resultado-dica { margin: 0; font-size: .85rem; color: rgba(255,255,255,.7); }
+section[id] { scroll-margin-top: 70px; }
 
 /* Dicas */
 .dicas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }

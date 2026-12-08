@@ -1,6 +1,6 @@
 import { projeto, etapas, mitos, quiz, dicas, links } from "./dados.js";
 import { icones } from "./icones.js";
-import { gerarImagem, textoResultado, compartilharImagem, baixar } from "./resultado.js";
+import { gerarImagem, textoResultado, compartilharImagem, baixar, nivel, linkJogo } from "./resultado.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -108,7 +108,8 @@ function responder(r) {
 function telaFim() {
   const total = quiz.length;
   jogo.innerHTML = `
-    <p class="jogo-frase">Você acertou ${acertos} de ${total}!</p>
+    <p class="jogo-frase">Seu desempenho: ${Math.round((acertos / total) * 100)}% ${nivel(Math.round((acertos / total) * 100)).emoji}</p>
+    <p class="jogo-cont">Você acertou ${acertos} de ${total}. Nível: <strong>${nivel(Math.round((acertos / total) * 100)).nome}</strong></p>
     <p class="jogo-cont">${acertos === total ? "Parabéns, você já sabe separar mito de verdade." : "Agora você sabe um pouco mais. Desafie a família!"}</p>
     <div class="resultado">
       <img class="resultado-img" alt="Imagem do seu resultado para compartilhar" hidden>
@@ -117,6 +118,8 @@ function telaFim() {
         <button class="btn btn-claro" data-acao="imagem">Compartilhar imagem (status e stories)</button>
         <a class="btn btn-whats" data-acao="whats" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
         <button class="btn btn-contorno-claro" data-acao="baixar">Baixar imagem</button>
+        <button class="btn btn-contorno-claro" data-acao="copiar">Copiar link do jogo</button>
+        <p class="resultado-dica">Dica: nos stories do Instagram, cole o link do jogo com o adesivo “Link” para quem vir poder tocar e jogar.</p>
         <p class="resultado-aviso" aria-live="polite"></p>
       </div>
     </div>
@@ -138,6 +141,14 @@ function telaFim() {
     if (r === "sem-suporte") {
       baixar(blob);
       aviso.textContent = "Seu navegador não abre o compartilhamento direto, então a imagem foi baixada. É só postar no status ou nos stories pela galeria.";
+    }
+  });
+  jogo.querySelector('[data-acao="copiar"]').addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(linkJogo(projeto.siteUrl));
+      aviso.textContent = "Link do jogo copiado!";
+    } catch {
+      aviso.textContent = linkJogo(projeto.siteUrl);
     }
   });
   jogo.querySelector('[data-acao="baixar"]').addEventListener("click", async () => {

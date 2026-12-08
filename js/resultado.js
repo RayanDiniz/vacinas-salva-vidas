@@ -45,63 +45,77 @@ export async function gerarImagem(acertos, total, siteUrl) {
   ctx.beginPath(); ctx.arc(W + 60, 520, 460, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(-120, H - 300, 360, 0, Math.PI * 2); ctx.fill();
 
+  const pct = Math.round((acertos / total) * 100);
+  const niv = nivel(pct);
+
   // Cabeçalho
   ctx.fillStyle = "#f3c969";
-  ctx.font = `800 34px ${sans}`;
-  ctx.fillText("JOGO MITO OU VERDADE", 90, 200);
-  ctx.fillStyle = "#fff";
-  ctx.font = `800 86px ${serif}`;
-  ctx.fillText("Eu acertei", 90, 320);
+  ctx.font = `800 36px ${sans}`;
+  ctx.fillText("MEU DESEMPENHO NO JOGO", 90, 250);
+  ctx.fillText("MITO OU VERDADE SOBRE VACINAS", 90, 300);
 
-  // Placar
+  // Percentual
+  ctx.fillStyle = "#fff";
+  ctx.font = `800 300px ${serif}`;
+  ctx.fillText(`${pct}%`, 70, 620);
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.font = `700 44px ${sans}`;
+  ctx.fillText(`Acertei ${acertos} de ${total} perguntas`, 90, 700);
+
+  // Selo de nível
+  ctx.font = `800 52px ${sans}`;
+  const tNivel = `${niv.emoji}  ${niv.nome}`;
+  const wN = ctx.measureText(tNivel).width + 80;
   ctx.fillStyle = "#f3c969";
-  ctx.font = `800 360px ${serif}`;
-  const placar = `${acertos}/${total}`;
-  ctx.fillText(placar, 70, 680);
-
-  // Mensagem
-  const msg = acertos === total
-    ? "Sei separar mito de verdade sobre vacinas!"
-    : acertos >= total / 2
-      ? "Já sei bastante sobre vacinas, e aprendi ainda mais!"
-      : "Aprendi muita coisa nova sobre vacinas!";
-  ctx.fillStyle = "#fff";
-  ctx.font = `700 64px ${serif}`;
-  quebrar(ctx, msg, W - 180).forEach((l, i) => ctx.fillText(l, 90, 820 + i * 80));
+  retang(ctx, 90, 760, wN, 100, 50); ctx.fill();
+  ctx.fillStyle = "#0a3f33";
+  ctx.fillText(tNivel, 130, 830);
 
   // Cartão de desafio
-  const cy = 1080;
+  const cy = 980;
   ctx.fillStyle = "#fdf6e8";
-  retang(ctx, 70, cy, W - 140, 520, 40); ctx.fill();
+  retang(ctx, 70, cy, W - 140, 580, 40); ctx.fill();
   ctx.fillStyle = "#c4572e";
-  ctx.font = `800 30px ${sans}`;
-  ctx.fillText("E VOCÊ?", 130, cy + 80);
+  ctx.font = `800 32px ${sans}`;
+  ctx.fillText("E VOCÊ?", 130, cy + 90);
   ctx.fillStyle = "#0a3f33";
-  ctx.font = `800 58px ${serif}`;
-  ["Vacina faz virar jacaré?", "Tem chip? Muda o DNA?"].forEach((l, i) => ctx.fillText(l, 130, cy + 160 + i * 70));
+  ctx.font = `800 64px ${serif}`;
+  quebrar(ctx, "Qual é o seu nível de informação sobre vacinas?", W - 260)
+    .forEach((l, i) => ctx.fillText(l, 130, cy + 175 + i * 76));
   ctx.fillStyle = "#55615d";
-  ctx.font = `600 38px ${sans}`;
-  quebrar(ctx, "Faça o teste e veja as respostas do Ministério da Saúde.", 560)
-    .forEach((l, i) => ctx.fillText(l, 130, cy + 330 + i * 50));
+  ctx.font = `700 40px ${sans}`;
+  quebrar(ctx, "Toque no link ou aponte a câmera e faça o teste.", 520)
+    .forEach((l, i) => ctx.fillText(l, 130, cy + 380 + i * 52));
 
   try {
-    const qr = await carregar("img/qrcode.png");
-    ctx.drawImage(qr, W - 140 - 40 - 220, cy + 270, 220, 220);
+    const qr = await carregar("img/qrcode-jogo.png");
+    ctx.drawImage(qr, W - 140 - 40 - 230, cy + 310, 230, 230);
   } catch {}
 
   // Rodapé
   ctx.fillStyle = "#f3c969";
   ctx.font = `800 40px ${sans}`;
-  ctx.fillText(siteUrl.replace(/^https?:\/\//, ""), 90, 1720);
+  ctx.fillText(siteUrl.replace(/^https?:\/\//, ""), 90, 1740);
   ctx.fillStyle = "rgba(255,255,255,.85)";
   ctx.font = `600 32px ${sans}`;
-  ctx.fillText("Projeto Vacinas Salvam Vidas · IFMA · São Luís – MA", 90, 1780);
+  ctx.fillText("Projeto Vacinas Salvam Vidas · IFMA · São Luís – MA", 90, 1800);
 
   return new Promise((ok) => c.toBlob(ok, "image/png"));
 }
 
+export function nivel(pct) {
+  if (pct === 100) return { nome: "Especialista em vacinas", emoji: "🏆" };
+  if (pct >= 70) return { nome: "Bem informado", emoji: "⭐" };
+  if (pct >= 40) return { nome: "Aprendendo rápido", emoji: "📚" };
+  return { nome: "Curioso por saber mais", emoji: "🔎" };
+}
+
+export const linkJogo = (siteUrl) => `${siteUrl}/#jogo-sec`;
+
 export function textoResultado(acertos, total, siteUrl) {
-  return `Acertei ${acertos} de ${total} no jogo "Mito ou Verdade" sobre vacinas! 💉 Será que você acerta mais? Faça o teste: ${siteUrl}`;
+  const pct = Math.round((acertos / total) * 100);
+  const n = nivel(pct);
+  return `Meu desempenho no jogo "Mito ou Verdade" sobre vacinas: ${pct}% ${n.emoji} Nível: ${n.nome}!\nE você, qual é o seu nível de informação? Faça o teste: ${linkJogo(siteUrl)}`;
 }
 
 // Tenta abrir o menu de compartilhar do celular com a imagem.
