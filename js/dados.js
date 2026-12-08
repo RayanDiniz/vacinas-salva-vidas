@@ -4,18 +4,38 @@
 
 export const projeto = {
   titulo: "Vacinas Salvam Vidas",
-  subtitulo: "Projeto de extensão sobre o negacionismo vacinal e os mitos que circulam na internet",
+  tituloCompleto: "Vacinas Salvam Vidas: Comunicação e Educação em Saúde na Comunidade",
+  subtitulo:
+    "Projeto de extensão que enfrenta a hesitação vacinal com escuta, diálogo e informação de fontes oficiais, no Centro Educa Mais Professor Luiz Alves Ferreira, no Quilombo Urbano da Liberdade, em São Luís (MA).",
+  disciplina: "Atividades Curriculares de Extensão I",
+  docente: "Prof. Pedro Carvalho Freire",
+  eixo: "Saúde / Comunicação e informação em saúde",
   curso: "Licenciatura em Ciências Biológicas",
   instituicao: "IFMA — Campus São Luís Monte Castelo, São Luís – MA",
   // Logo do IFMA: coloque o arquivo oficial em img/logo-ifma.png.
   // Enquanto o arquivo não existir, o espaço da logo fica escondido.
   logo: "img/logo-ifma.png",
-  // Integrantes do grupo (discentes). Acrescente os nomes que faltam.
+  // Discentes e funções (Quadro 5 do projeto)
   equipe: [
-    "Marival Silva Diniz",
+    { nome: "Cauanny Geovana de Jesus Diniz", funcao: "Acolhida e registro da campanha" },
+    { nome: "Elizeu Alves Pacheco", funcao: "Questionário de escuta" },
+    { nome: "Jeane Pereira Moreira", funcao: "Materiais educativos e cards" },
+    { nome: "José Luiz da Silva Melo", funcao: "Conteúdo científico das rodas" },
+    { nome: "Leticia Nascimento de Souza", funcao: "Mediação das rodas de conversa" },
+    { nome: "Luan Felipe Lindoso Pires", funcao: "Articulação com a unidade de saúde" },
+    { nome: "Marival Silva Diniz", funcao: "QR Codes, fontes oficiais e divulgação digital" },
+    { nome: "Wagner Ribeiro da Silva Junior", funcao: "Reunião com a direção e escuta ativa" },
   ],
   siteUrl: "https://vacinas-salvam-vidas-ifma.netlify.app",
 };
+
+// Etapas do projeto (metas)
+export const etapas = [
+  { icone: "ouvido", t: "Escutar a comunidade", d: "Conversas e um questionário anônimo com famílias, estudantes e professores, para entender os medos reais sem julgamento." },
+  { icone: "roda", t: "Rodas de “mitos e verdades”", d: "Encontros mediados pelos licenciandos do IFMA, respondendo às dúvidas que a própria comunidade trouxe." },
+  { icone: "qr", t: "Materiais com QR Code", d: "Cards, cartilha e cartazes “é verdade ou é mentira?”, com QR Codes que levam direto ao Ministério da Saúde." },
+  { icone: "seringa", t: "Campanha de vacinação na escola", d: "Feita pelos profissionais do centro de saúde do bairro, com os estudantes do IFMA ajudando na acolhida e na informação." },
+];
 
 // Links oficiais usados nos cards
 const L = {
@@ -25,6 +45,7 @@ const L = {
   faq: "https://www.gov.br/saude/pt-br/vacinacao/faq",
   oitoMitos: "https://bvsms.saude.gov.br/oito-mitos-e-verdades-sobre-a-vacinacao-e-sua-importancia-para-a-saude-de-todos/",
   esavi: "https://www.gov.br/saude/pt-br/vacinacao/esavi",
+  hpv: "https://www.gov.br/aids/pt-br/assuntos/ist/hpv",
 };
 
 // Cada mito: o que se diz por aí x o que a ciência e o Ministério da Saúde dizem
@@ -60,6 +81,14 @@ export const mitos = [
     verdade:
       "Falso. Essa ideia veio de um estudo de 1998 que tinha erros graves e foi retirado pela revista que o publicou. Pesquisas com centenas de milhares de crianças, no mundo todo, não encontraram nenhuma ligação entre vacinas e autismo.",
     fonte: { nome: "Ministério da Saúde — Perguntas sobre vacinação", url: L.faq },
+  },
+  {
+    id: "hpv",
+    icone: "escudo",
+    mito: "A vacina do HPV incentiva os adolescentes a começar a vida sexual.",
+    verdade:
+      "Falso. A vacina é dada dos 9 aos 14 anos justamente para proteger antes de qualquer contato com o vírus, e estudos não mostram mudança no comportamento dos jovens. Ela previne verrugas genitais e cânceres causados pelo HPV, como o de colo do útero. É dose única e gratuita no SUS, para meninas e meninos.",
+    fonte: { nome: "Ministério da Saúde — HPV", url: L.hpv },
   },
   {
     id: "aids",
@@ -109,6 +138,7 @@ export const quiz = [
   { frase: "Graças às vacinas, a varíola foi eliminada do mundo.", verdade: true, explica: "A varíola foi erradicada com a vacinação em massa. Foi uma das maiores vitórias da saúde." },
   { frase: "Vacina tem chip para rastrear as pessoas.", verdade: false, explica: "A Anvisa confirma: nenhuma vacina contém chip, ímã ou grafeno." },
   { frase: "Febre baixa e dor no braço depois da vacina podem acontecer.", verdade: true, explica: "São reações leves e passam em um ou dois dias. É o corpo aprendendo a se defender." },
+  { frase: "A vacina do HPV é gratuita no SUS para meninas e meninos de 9 a 14 anos.", verdade: true, explica: "É dose única, e protege contra os tipos de HPV que mais causam câncer e verrugas genitais." },
   { frase: "Vacina causa autismo.", verdade: false, explica: "O estudo que dizia isso foi desmentido e retirado. Pesquisas enormes não acharam nenhuma ligação." },
   { frase: "Quando muita gente se vacina, protege também quem não pode tomar a vacina.", verdade: true, explica: "Com o vírus circulando menos, bebês e pessoas doentes ficam mais protegidos." },
 ];
@@ -129,6 +159,7 @@ export const links = [
   { nome: "Como identificar desinformação", desc: "Cartilha do Ministério da Saúde", url: "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/cartilha-como-identificar-e-combater-a-desinformacao-em-saude" },
   { nome: "Recebeu um boato? Envie para análise", desc: "O Ministério checa conteúdos suspeitos", url: "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/envie-conteudo-para-analise" },
   { nome: "Como denunciar fake news", desc: "Passo a passo para cada rede social", url: "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/como-denunciar" },
+  { nome: "Vacina contra o HPV", desc: "Quem pode tomar e de quais doenças protege", url: L.hpv },
   { nome: "Segurança das vacinas", desc: "Como o Brasil acompanha as reações às vacinas", url: L.esavi },
   { nome: "Disque Saúde 136", desc: "Ouvidoria do SUS, ligação gratuita", url: "https://www.gov.br/saude/pt-br/canais-de-atendimento/ouvsus" },
 ];

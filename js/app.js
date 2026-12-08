@@ -1,14 +1,24 @@
-import { projeto, mitos, quiz, dicas, links } from "./dados.js";
+import { projeto, etapas, mitos, quiz, dicas, links } from "./dados.js";
 import { icones } from "./icones.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- Projeto ----------
-$("#proj-titulo").textContent = projeto.titulo;
+$("#proj-titulo").textContent = projeto.tituloCompleto;
 $("#proj-sub").textContent = projeto.subtitulo;
 $("#proj-inst").textContent = `${projeto.curso} · ${projeto.instituicao}`;
-$("#equipe").innerHTML = projeto.equipe.map((n) => `<li>${esc(n)}</li>`).join("");
+$("#proj-meta").innerHTML = [
+  ["Disciplina", projeto.disciplina],
+  ["Orientação", projeto.docente],
+  ["Eixo", projeto.eixo],
+].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("#etapas").innerHTML = etapas
+  .map((e, i) => `<li><span class="etapa-icone">${icones[e.icone] || ""}</span><span class="etapa-num">Etapa ${i + 1}</span><strong>${esc(e.t)}</strong><p>${esc(e.d)}</p></li>`)
+  .join("");
+$("#equipe").innerHTML = projeto.equipe
+  .map((p) => `<li><strong>${esc(p.nome)}</strong><span>${esc(p.funcao)}</span></li>`)
+  .join("");
 $("#rodape-inst").textContent = `${projeto.titulo} — ${projeto.curso}, ${projeto.instituicao}`;
 
 // Logo da instituição: só aparece se o arquivo existir
