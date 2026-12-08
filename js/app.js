@@ -1,0 +1,119 @@
+import { projeto, mitos, quiz, dicas, links } from "./dados.js";
+import { icones } from "./icones.js";
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- Projeto ----------
+$("#proj-titulo").textContent = projeto.titulo;
+$("#proj-sub").textContent = projeto.subtitulo;
+$("#proj-inst").textContent = `${projeto.curso} · ${projeto.instituicao}`;
+$("#equipe").innerHTML = projeto.equipe.map((n) => `<li>${esc(n)}</li>`).join("");
+$("#rodape-inst").textContent = `${projeto.titulo} — ${projeto.curso}, ${projeto.instituicao}`;
+
+// ---------- Cards de mitos (viram ao tocar) ----------
+$("#mitos-grid").innerHTML = mitos
+  .map(
+    (m, i) => `
+  <article class="mito" id="mito-${m.id}">
+    <button class="mito-virar" aria-expanded="false" aria-controls="v-${m.id}">
+      <span class="mito-icone">${icones[m.icone] || ""}</span>
+      <span class="selo selo-mito">${icones.x} Mito</span>
+      <span class="mito-frase">“${esc(m.mito)}”</span>
+      <span class="mito-acao">Toque para ver a verdade</span>
+    </button>
+    <div class="mito-verdade" id="v-${m.id}" hidden>
+      <span class="selo selo-verdade">${icones.check} O que a ciência diz</span>
+      <p>${esc(m.verdade)}</p>
+      <a class="fonte" href="${m.fonte.url}" target="_blank" rel="noopener">${icones.link}<span>${esc(m.fonte.nome)}</span></a>
+    </div>
+  </article>`
+  )
+  .join("");
+
+document.querySelectorAll(".mito-virar").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const aberto = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!aberto));
+    btn.closest(".mito").classList.toggle("aberto", !aberto);
+    document.getElementById(btn.getAttribute("aria-controls")).hidden = aberto;
+  });
+});
+
+$("#abrir-todos").addEventListener("click", (e) => {
+  const abrir = e.currentTarget.dataset.estado !== "aberto";
+  document.querySelectorAll(".mito-virar").forEach((b) => {
+    b.setAttribute("aria-expanded", String(abrir));
+    b.closest(".mito").classList.toggle("aberto", abrir);
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !abrir;
+  });
+  e.currentTarget.dataset.estado = abrir ? "aberto" : "";
+  e.currentTarget.textContent = abrir ? "Esconder as respostas" : "Mostrar todas as respostas";
+});
+
+// ---------- Jogo Mito ou Verdade ----------
+let q = 0, acertos = 0;
+const jogo = $("#jogo");
+
+function telaPergunta() {
+  const p = quiz[q];
+  jogo.innerHTML = `
+    <p class="jogo-cont">Pergunta ${q + 1} de ${quiz.length}</p>
+    <p class="jogo-frase">“${esc(p.frase)}”</p>
+    <div class="jogo-botoes">
+      <button class="btn btn-mito" data-r="false">${icones.x} Mito</button>
+      <button class="btn btn-verdade" data-r="true">${icones.check} Verdade</button>
+    </div>
+    <div class="jogo-resp" aria-live="polite"></div>`;
+  jogo.querySelectorAll("[data-r]").forEach((b) =>
+    b.addEventListener("click", () => responder(b.dataset.r === "true"))
+  );
+}
+
+function responder(r) {
+  const p = quiz[q];
+  const certo = r === p.verdade;
+  if (certo) acertos++;
+  jogo.querySelectorAll("[data-r]").forEach((b) => (b.disabled = true));
+  const ultimo = q === quiz.length - 1;
+  jogo.querySelector(".jogo-resp").innerHTML = `
+    <p class="${certo ? "ok" : "erro"}"><strong>${certo ? "Acertou!" : "Não foi dessa vez."}</strong>
+    É ${p.verdade ? "verdade" : "mito"}. ${esc(p.explica)}</p>
+    <button class="btn btn-prox">${ultimo ? "Ver resultado" : "Próxima pergunta"}</button>`;
+  jogo.querySelector(".btn-prox").addEventListener("click", () => {
+    q++;
+    q < quiz.length ? telaPergunta() : telaFim();
+  });
+  jogo.querySelector(".btn-prox").focus();
+}
+
+function telaFim() {
+  jogo.innerHTML = `
+    <p class="jogo-frase">Você acertou ${acertos} de ${quiz.length}!</p>
+    <p class="jogo-cont">${acertos === quiz.length ? "Parabéns, você já sabe separar mito de verdade." : "Agora você sabe um pouco mais. Compartilhe com a família!"}</p>
+    <div class="jogo-botoes"><button class="btn btn-prox">Jogar de novo</button></div>`;
+  jogo.querySelector(".btn-prox").addEventListener("click", () => { q = 0; acertos = 0; telaPergunta(); });
+}
+telaPergunta();
+
+// ---------- Dicas e links ----------
+$("#dicas").innerHTML = dicas
+  .map((d, i) => `<li><span class="dica-num">${i + 1}</span><div><strong>${esc(d.t)}</strong><p>${esc(d.d)}</p></div></li>`)
+  .join("");
+
+$("#links").innerHTML = links
+  .map(
+    (l) => `<li><a href="${l.url}" target="_blank" rel="noopener"><strong>${esc(l.nome)}</strong><span>${esc(l.desc)}</span><span class="seta" aria-hidden="true">→</span></a></li>`
+  )
+  .join("");
+
+// ---------- Compartilhar ----------
+$("#compartilhar").addEventListener("click", async () => {
+  const dadosShare = { title: projeto.titulo, text: "Vacina não é boato. Veja os mitos e as verdades:", url: projeto.siteUrl };
+  try {
+    if (navigator.share) return await navigator.share(dadosShare);
+    await navigator.clipboard.writeText(projeto.siteUrl);
+    $("#compartilhar").textContent = "Link copiado!";
+  } catch {}
+});
+$("#whats").href = "https://wa.me/?text=" + encodeURIComponent("Vacina não é boato! Veja os mitos e as verdades: " + projeto.siteUrl);

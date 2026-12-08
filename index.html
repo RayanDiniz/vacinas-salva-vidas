@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vacinas Salvam Vidas — mitos e verdades sobre a vacina</title>
+  <meta name="description" content="Projeto de extensão do IFMA: os mitos mais comuns sobre vacinas e o que o Ministério da Saúde diz sobre cada um.">
+  <meta property="og:title" content="Vacinas Salvam Vidas">
+  <meta property="og:description" content="Vacina não é boato. Veja os mitos e as verdades, com os links oficiais do Ministério da Saúde.">
+  <meta name="theme-color" content="#0f5c4a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#mitos">Pular para os mitos</a>
+
+  <header class="topo">
+    <div class="wrap topo-in">
+      <span class="marca"><img src="img/favicon.svg" alt="" width="28" height="28"> Vacinas Salvam Vidas</span>
+      <nav aria-label="Seções">
+        <a href="#mitos">Mitos</a><a href="#jogo-sec">Jogo</a><a href="#dicas-sec">Fake news</a><a href="#links-sec">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <p class="kicker" id="proj-inst"></p>
+          <h1>Vacina não é boato.<br><em>Boato é que não é vacina.</em></h1>
+          <p class="lead">Ninguém vira jacaré. Não tem chip. Não muda o DNA. Aqui você encontra os mitos mais espalhados sobre vacinas e o que a ciência e o Ministério da Saúde dizem sobre cada um.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-claro" href="#mitos">Ver os mitos</a>
+            <a class="btn btn-contorno" href="#jogo-sec">Jogar Mito ou Verdade</a>
+          </div>
+        </div>
+        <figure class="hero-arte" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="150" fill="#f3c969"/>
+            <circle cx="160" cy="160" r="112" fill="#fdf6e8"/>
+            <path d="M160 70l72 28v52c0 48-31 82-72 100-41-18-72-52-72-100V98z" fill="#0f5c4a"/>
+            <path d="M124 160l26 26 46-52" fill="none" stroke="#f3c969" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#c4572e"><circle cx="52" cy="92" r="9"/><circle cx="270" cy="238" r="12"/><circle cx="262" cy="70" r="6"/><circle cx="60" cy="246" r="6"/></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sobre wrap" aria-labelledby="proj-titulo">
+      <div class="sobre-card">
+        <h2 id="proj-titulo"></h2>
+        <p id="proj-sub"></p>
+        <p class="equipe-tit">Discentes</p>
+        <ul id="equipe" class="equipe"></ul>
+      </div>
+      <div class="numeros">
+        <div><strong>1973</strong><span>ano de criação do Programa Nacional de Imunizações</span></div>
+        <div><strong>Grátis</strong><span>todas as vacinas do calendário estão no SUS</span></div>
+        <div><strong>1980</strong><span>a varíola foi declarada erradicada do mundo graças à vacina</span></div>
+      </div>
+    </section>
+
+    <section id="mitos" class="sec wrap">
+      <div class="sec-cab">
+        <h2>Mitos que circulam por aí</h2>
+        <p>Toque em cada cartão para ver a verdade e o link oficial.</p>
+        <button id="abrir-todos" class="btn btn-linha">Mostrar todas as respostas</button>
+      </div>
+      <div id="mitos-grid" class="mitos-grid"></div>
+    </section>
+
+    <section id="jogo-sec" class="sec faixa">
+      <div class="wrap">
+        <div class="sec-cab"><h2>Jogo: Mito ou Verdade?</h2><p>Teste o que você aprendeu.</p></div>
+        <div id="jogo" class="jogo"></div>
+      </div>
+    </section>
+
+    <section id="dicas-sec" class="sec wrap">
+      <div class="sec-cab"><h2>Como reconhecer uma notícia falsa</h2><p>Antes de repassar aquela mensagem no grupo, faça o teste.</p></div>
+      <ol id="dicas" class="dicas"></ol>
+    </section>
+
+    <section id="links-sec" class="sec wrap">
+      <div class="sec-cab"><h2>Links oficiais</h2><p>Informação confiável, direto do Ministério da Saúde.</p></div>
+      <ul id="links" class="links"></ul>
+    </section>
+
+    <section class="sec wrap compartilhe">
+      <div class="qr-box">
+        <img src="img/qrcode.svg" alt="QR Code para abrir este site" width="180" height="180">
+      </div>
+      <div>
+        <h2>Leve esse site com você</h2>
+        <p>Aponte a câmera do celular para o QR Code ou mande o link para a família.</p>
+        <div class="hero-acoes">
+          <a id="whats" class="btn btn-escuro" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <button id="compartilhar" class="btn btn-linha">Compartilhar link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <p id="rodape-inst"></p>
+      <p class="pequeno">Este site é um trabalho acadêmico e não substitui orientação médica. Em caso de dúvida, procure a Unidade Básica de Saúde mais próxima.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
