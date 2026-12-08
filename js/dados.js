@@ -6,7 +6,10 @@ export const projeto = {
   titulo: "Vacinas Salvam Vidas",
   subtitulo: "Projeto de extensão sobre o negacionismo vacinal e os mitos que circulam na internet",
   curso: "Licenciatura em Ciências Biológicas",
-  instituicao: "IFMA — Campus São Luís Monte Castelo",
+  instituicao: "IFMA — Campus São Luís Monte Castelo, São Luís – MA",
+  // Logo do IFMA: coloque o arquivo oficial em img/logo-ifma.png.
+  // Enquanto o arquivo não existir, o espaço da logo fica escondido.
+  logo: "img/logo-ifma.png",
   // Integrantes do grupo (discentes). Acrescente os nomes que faltam.
   equipe: [
     "Marival Silva Diniz",

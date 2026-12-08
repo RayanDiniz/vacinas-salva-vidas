@@ -11,6 +11,13 @@ $("#proj-inst").textContent = `${projeto.curso} · ${projeto.instituicao}`;
 $("#equipe").innerHTML = projeto.equipe.map((n) => `<li>${esc(n)}</li>`).join("");
 $("#rodape-inst").textContent = `${projeto.titulo} — ${projeto.curso}, ${projeto.instituicao}`;
 
+// Logo da instituição: só aparece se o arquivo existir
+if (projeto.logo) {
+  const logo = $("#logo-inst");
+  logo.onload = () => (logo.hidden = false);
+  logo.src = projeto.logo;
+}
+
 // ---------- Cards de mitos (viram ao tocar) ----------
 $("#mitos-grid").innerHTML = mitos
   .map(
